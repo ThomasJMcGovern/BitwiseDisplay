@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#edece6">
+  <meta name="description" content="Flip the bits of two numbers. See how AND and OR work, then compare the result with TJ McGovern’s original C exercise.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Bitwise Display · TJ McGovern</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="display.css">
+  <script type="module" src="display.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Project">
+      <a href="https://teejmcgovern.com/"><img src="assets/signature.svg" width="141" alt="TJ McGovern"></a>
+      <a href="https://github.com/ThomasJMcGovern/BitwiseDisplay">View on GitHub</a>
+    </nav>
+    <section class="panel" aria-labelledby="title">
+      <i class="screw" aria-hidden="true"></i><i class="screw" aria-hidden="true"></i>
+      <header>
+        <h1 id="title"><img src="assets/mark.svg" alt="">Bitwise Display</h1>
+        <button id="reset" type="button" title="Restore 12 AND 10">Reset</button>
+      </header>
+      <p class="hint">Flip a bit or enter a number from 0 to 255.</p>
+      <div class="board">
+        <div class="head row" aria-hidden="true">
+          <span>Bit weight</span>
+          <div class="bank" id="weights"></div>
+          <span>Decimal</span>
+        </div>
+        <div class="row operand">
+          <label for="input">Input</label>
+          <div class="bank" id="input-bits" role="group" aria-label="Input bits"></div>
+          <input id="input" value="12" type="text" inputmode="numeric" autocomplete="off" aria-describedby="input-error">
+          <p role="alert" class="error" id="input-error"></p>
+        </div>
+        <div class="row operand">
+          <label for="mask">Mask</label>
+          <div class="bank" id="mask-bits" role="group" aria-label="Mask bits"></div>
+          <input id="mask" value="10" type="text" inputmode="numeric" autocomplete="off" aria-describedby="mask-error">
+          <p role="alert" class="error" id="mask-error"></p>
+        </div>
+        <div class="row screen">
+          <span>Result</span>
+          <div class="bank" id="result-bits" aria-hidden="true"></div>
+          <output id="result" for="input mask" aria-label="Result"></output>
+        </div>
+      </div>
+      <div class="operation">
+        <div class="selector" role="group" aria-label="Operation">
+          <label><input type="radio" name="operator" value="AND" checked><span>AND</span></label>
+          <label><input type="radio" name="operator" value="OR"><span>OR</span></label>
+        </div>
+        <p id="rule">A bit lights up when both switches above it are on.</p>
+      </div>
+      <noscript>Enable JavaScript to flip the switches.</noscript>
+      <i class="screw" aria-hidden="true"></i><i class="screw" aria-hidden="true"></i>
+    </section>
+    <section class="source" aria-labelledby="compare">
+      <div>
+        <h2 id="compare">From my original C program</h2>
+        <p>I wrote this exercise in 2021. It prints 32 bits in groups of eight. The switches control the last group.</p>
+        <a href="https://github.com/ThomasJMcGovern/BitwiseDisplay/blob/main/BitwiseDisplay_AND_OR/bitwise.c">Read bitwise.c</a>
+      </div>
+      <pre aria-label="Matching output for a 32-bit unsigned integer"><code id="listing"></code></pre>
+    </section>
+  </main>
+</body>
+</html>
