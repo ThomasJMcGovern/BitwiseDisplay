@@ -3,24 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#edece6">
+  <meta name="theme-color" content="#17181b">
   <meta name="description" content="Flip the bits of two numbers. See how AND and OR work, then compare the result with TJ McGovern’s original C exercise.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Bitwise Display · TJ McGovern</title>
-  <link rel="icon" href="assets/mark.svg">
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./tj.css">
+  <script type="module" src="./tj.mjs"></script>
   <link rel="stylesheet" href="display.css">
   <script type="module" src="display.mjs"></script>
 </head>
 <body>
-  <main>
-    <nav aria-label="Project">
-      <a href="https://teejmcgovern.com/"><img src="assets/signature.svg" width="141" alt="TJ McGovern"></a>
-      <a href="https://github.com/ThomasJMcGovern/BitwiseDisplay">View on GitHub</a>
+  <header class="tj-header">
+    <a class="tj-home" href="https://teejmcgovern.com/" aria-label="TJ McGovern home">
+      <svg viewBox="0 0 100 50" aria-hidden="true">
+        <svg x="29" y="0" width="40" height="21" viewBox="53 85 430 224">
+          <image href="./assets/ink.webp" width="2163" height="727"/>
+        </svg>
+        <svg x="0" y="23" width="100" height="23" viewBox="490 52 1220 278">
+          <image href="./assets/ink.webp" width="2163" height="727"/>
+        </svg>
+      </svg>
+    </a>
+    <nav aria-label="Project links">
+      <a class="tj-work" href="https://teejmcgovern.com/work">Work</a>
+      <a href="https://teejmcgovern.com/#about">About</a>
+      <button type="button" class="tj-theme" aria-label="Switch to light mode" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="tj-sun"><circle cx="12" cy="12" r="5.5"/>
+            <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/>
+          </g>
+          <path class="tj-moon" d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/>
+        </svg>
+      </button>
+      <a class="visit" href="https://github.com/ThomasJMcGovern/BitwiseDisplay">View on GitHub</a>
     </nav>
+  </header>
+  <main>
     <section class="panel" aria-labelledby="title">
       <i class="screw" aria-hidden="true"></i><i class="screw" aria-hidden="true"></i>
       <header>
-        <h1 id="title"><img src="assets/mark.svg" alt="">Bitwise Display</h1>
+        <h1 id="title"><img src="assets/mark.svg" alt=""><span>Bitwise <em>Display.</em></span></h1>
         <button id="reset" type="button" title="Restore 12 AND 10">Reset</button>
       </header>
       <p class="hint">Flip a bit or enter a number from 0 to 255.</p>
@@ -60,7 +83,7 @@
     </section>
     <section class="source" aria-labelledby="compare">
       <div>
-        <h2 id="compare">From my original C program</h2>
+        <h2 id="compare">From my original <em>C program.</em></h2>
         <p>I wrote this exercise in 2021. It prints 32 bits in groups of eight. The switches control the last group.</p>
         <a href="https://github.com/ThomasJMcGovern/BitwiseDisplay/blob/main/BitwiseDisplay_AND_OR/bitwise.c">Read bitwise.c</a>
       </div>

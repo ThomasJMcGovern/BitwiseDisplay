@@ -8,7 +8,7 @@ I wrote this exercise in C in 2021. I built a little switchboard so you can see 
 
 ## Start with 12 and 10
 
-1. Look at the two orange switches in the column worth 8. It’s the only column where both switches are on, so **AND** gives you 8.
+1. Look at the two blue switches in the column worth 8. It’s the only column where both switches are on, so **AND** gives you 8.
 2. Choose **OR**. The columns worth 4 and 2 light up too. Now you have 14.
 3. Turn on the last switch in the mask. The result goes up by 1. Switch back to **AND** and see why it drops back to 8.
 
